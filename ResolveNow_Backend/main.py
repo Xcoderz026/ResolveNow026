@@ -24,6 +24,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get("/health")
+async def health():
+    return {"status": "ok", "time": now()}
+
 # ── Config ──────────────────────────────────────────────────────────────────
 SECRET_KEY = os.getenv("JWT_SECRET", "resolvenow-super-secret-2026")
 SMTP_EMAIL = os.getenv("SMTP_EMAIL", "saxhin0708@gmail.com")
